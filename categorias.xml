@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<categorias>
+  <categoria>
+    <id>1</id>
+    <tipo>DRAMA</tipo>
+    <descripcion>Historias dramaticas</descripcion>
+  </categoria>
+  <categoria>
+    <id>2</id>
+    <tipo>TERROR</tipo>
+    <descripcion>Libros de miedo</descripcion>
+  </categoria>
+  <categoria>
+    <id>3</id>
+    <tipo>FANTASIA</tipo>
+    <descripcion>Mundos fantasticos</descripcion>
+  </categoria>
+  <categoria>
+    <id>4</id>
+    <tipo>ROMANCE</tipo>
+    <descripcion>Historias de amor</descripcion>
+  </categoria>
+  <categoria>
+    <id>5</id>
+    <tipo>AUTO_AYUDA</tipo>
+    <descripcion>Crecimiento personal</descripcion>
+  </categoria>
+  <categoria>
+    <id>6</id>
+    <tipo>FANTASIA</tipo>
+    <descripcion>Harry Potter y la piedra filosofal</descripcion>
+  </categoria>
+</categorias>
