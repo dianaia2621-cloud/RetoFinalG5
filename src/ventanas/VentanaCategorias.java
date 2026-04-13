@@ -23,7 +23,7 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 
 	public VentanaCategorias() {
 
-		setTitle("Gestión de Categorías");
+		setTitle("Category Management");
 		setSize(800, 600);
 		setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -46,7 +46,7 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 		JLabel icono = new JLabel("🏷️  ");
 		icono.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 26));
 
-		JLabel titulo = new JLabel("Gestión de Categorías");
+		JLabel titulo = new JLabel("Category Management");
 		titulo.setFont(new Font("Segoe UI", Font.BOLD, 24));
 		titulo.setForeground(new Color(80, 60, 40));
 
@@ -84,7 +84,7 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 
 		gbc.gridx = 2;
 		gbc.weightx = 0;
-		formulario.add(crearLabel("Tipo", labelFont), gbc);
+		formulario.add(crearLabel("Type", labelFont), gbc);
 
 		gbc.gridx = 3;
 		gbc.weightx = 0.7;
@@ -95,7 +95,7 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 		gbc.gridx = 0;
 		gbc.gridy = 1;
 		gbc.weightx = 0;
-		formulario.add(crearLabel("Descripción", labelFont), gbc);
+		formulario.add(crearLabel("Description", labelFont), gbc);
 
 		gbc.gridx = 1;
 		gbc.gridwidth = 3;
@@ -110,10 +110,10 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
 		panelBotones.setBackground(Color.WHITE);
 
-		btnAgregar = crearBoton("Agregar");
-		btnEliminar = crearBoton("Eliminar");
-		btnExportarXML = crearBoton("Exportar XML");
-		btnVolver = crearBoton("Volver");
+		btnAgregar = crearBoton("Add");
+		btnEliminar = crearBoton("Delete");
+		btnExportarXML = crearBoton("Export XML");
+		btnVolver = crearBoton("Back");
 
 		panelBotones.add(btnAgregar);
 		panelBotones.add(btnEliminar);
@@ -123,7 +123,7 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 		card.add(panelBotones, BorderLayout.CENTER);
 
 		// ── Tabla ──
-		modelo = new DefaultTableModel(new String[] { "ID", "Tipo", "Descripción" }, 0) {
+		modelo = new DefaultTableModel(new String[] { "ID", "Type", "Description" }, 0) {
 			public boolean isCellEditable(int r, int c) {
 				return false;
 			}
@@ -198,7 +198,8 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 				modelo.addRow(new Object[] { c.getIdCategoria(), c.getTipoCategoria(), c.getDescripcion() });
 			}
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(this, "Error cargando categorías");
+			JOptionPane.showMessageDialog(this, "Error loading categories");
+
 		}
 	}
 
@@ -213,10 +214,10 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 			txtId.setText("");
 			txtTipo.setText("");
 			txtDescripcion.setText("");
-			JOptionPane.showMessageDialog(this, "Categoría agregada correctamente");
+			JOptionPane.showMessageDialog(this, "Category added successfully");
 
 		} catch (IllegalArgumentException e) {
-			JOptionPane.showMessageDialog(this, "El tipo no coincide con ninguna categoría del Enum");
+			JOptionPane.showMessageDialog(this, "Type does not match any Enum value");
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
 		}
@@ -226,23 +227,23 @@ public class VentanaCategorias extends JFrame implements ActionListener {
 		try {
 			int fila = tabla.getSelectedRow();
 			if (fila == -1) {
-				JOptionPane.showMessageDialog(this, "Debes seleccionar una categoría");
+				JOptionPane.showMessageDialog(this, "You must select a category");
 				return;
 			}
 			int id = (int) tabla.getValueAt(fila, 0);
 			servicio.eliminarCategoria(id);
 			cargarCategorias();
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(this, "Error eliminando categoría");
+			JOptionPane.showMessageDialog(this, "Error deleting category");
 		}
 	}
 
 	private void exportarXML() {
 		try {
 			servicio.generarXML();
-			JOptionPane.showMessageDialog(this, "XML generado correctamente como 'categorias.xml'");
+			JOptionPane.showMessageDialog(this, "XML generated successfully as 'categories.xml'");
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(this, "Error al generar XML: " + e.getMessage());
+			JOptionPane.showMessageDialog(this, "Error generating XML: " + e.getMessage());
 		}
 	}
 

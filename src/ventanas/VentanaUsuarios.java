@@ -21,7 +21,7 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
 
     public VentanaUsuarios() {
 
-        setTitle("Gestión de Usuarios");
+        setTitle("User Management");
         setSize(800, 600);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -35,14 +35,14 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
         centro.setBorder(BorderFactory.createEmptyBorder(30, 40, 30, 40));
         fondo.add(centro, BorderLayout.CENTER);
 
-        // ── Cabecera ──
+        // ── Header ──
         JPanel cabecera = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         cabecera.setBackground(new Color(244, 239, 230));
 
         JLabel icono = new JLabel("👤  ");
         icono.setFont(new Font("Segoe UI Emoji", Font.PLAIN, 26));
 
-        JLabel titulo = new JLabel("Gestión de Usuarios");
+        JLabel titulo = new JLabel("User Management");
         titulo.setFont(new Font("Segoe UI", Font.BOLD, 24));
         titulo.setForeground(new Color(80, 60, 40));
 
@@ -59,7 +59,7 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
         ));
         centro.add(card, BorderLayout.CENTER);
 
-        // ── Formulario ──
+        // ── Form ──
         JPanel formulario = new JPanel(new GridBagLayout());
         formulario.setBackground(Color.WHITE);
         GridBagConstraints gbc = new GridBagConstraints();
@@ -69,7 +69,7 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
         Font labelFont = new Font("Segoe UI", Font.PLAIN, 13);
         Font fieldFont = new Font("Segoe UI", Font.PLAIN, 13);
 
-        // Fila 1: ID y Nombre
+        // Row 1: ID y Name
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0;
         formulario.add(crearLabel("ID", labelFont), gbc);
 
@@ -78,15 +78,15 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
         formulario.add(txtId, gbc);
 
         gbc.gridx = 2; gbc.weightx = 0;
-        formulario.add(crearLabel("Nombre", labelFont), gbc);
+        formulario.add(crearLabel("Name", labelFont), gbc);
 
         gbc.gridx = 3; gbc.weightx = 0.7;
         txtNombre = crearCampo(fieldFont);
         formulario.add(txtNombre, gbc);
 
-        // Fila 2: Teléfono y Email
+        // Row 2: Phone y Email
         gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0;
-        formulario.add(crearLabel("Teléfono", labelFont), gbc);
+        formulario.add(crearLabel("Phone", labelFont), gbc);
 
         gbc.gridx = 1; gbc.weightx = 0.3;
         txtTelefono = crearCampo(fieldFont);
@@ -101,14 +101,14 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
 
         card.add(formulario, BorderLayout.NORTH);
 
-        // ── Botones ──
+        // ── Buttons ──
         JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
         panelBotones.setBackground(Color.WHITE);
 
-        btnAgregar    = crearBoton("Agregar");
-        btnActualizar = crearBoton("Actualizar");
-        btnEliminar   = crearBoton("Eliminar");
-        btnVolver     = crearBoton("Volver");
+        btnAgregar    = crearBoton("Add");
+        btnActualizar = crearBoton("Update");
+        btnEliminar   = crearBoton("Delete");
+        btnVolver     = crearBoton("Back");
 
         panelBotones.add(btnAgregar);
         panelBotones.add(btnActualizar);
@@ -117,8 +117,8 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
 
         card.add(panelBotones, BorderLayout.CENTER);
 
-        // ── Tabla ──
-        modelo = new DefaultTableModel(new String[]{"ID", "Nombre", "Teléfono", "Email"}, 0) {
+        // ── Table ──
+        modelo = new DefaultTableModel(new String[]{"ID", "Name", "Phone", "Email"}, 0) {
             public boolean isCellEditable(int r, int c) { return false; }
         };
         tabla = new JTable(modelo);
@@ -197,7 +197,7 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
                 });
             }
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error cargando usuarios");
+            JOptionPane.showMessageDialog(this, "Error loading users");
         }
     }
 
@@ -213,7 +213,7 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
             txtTelefono.setText(""); txtEmail.setText("");
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al agregar usuario: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Error adding user: " + e.getMessage());
         }
     }
 
@@ -229,7 +229,7 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
             txtTelefono.setText(""); txtEmail.setText("");
 
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al actualizar usuario: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Error updating user: " + e.getMessage());
         }
     }
 
@@ -237,17 +237,22 @@ public class VentanaUsuarios extends JFrame implements ActionListener {
         try {
             int fila = tabla.getSelectedRow();
             if (fila == -1) {
-                JOptionPane.showMessageDialog(this, "Debes seleccionar un usuario");
+                JOptionPane.showMessageDialog(this, "You must select a user");
                 return;
             }
             int id = (int) tabla.getValueAt(fila, 0);
             servicio.eliminarUsuario(id);
             cargarUsuarios();
         } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error al eliminar usuario: " + e.getMessage());
+            JOptionPane.showMessageDialog(this, "Error deleting user: " + e.getMessage());
         }
     }
 
+    /**
+     * Handles button click events for the user management window.
+     * Delegates to addUser, updateUser, deleteUser or back depending on the button clicked.
+     * @param e Action event generated by the user
+     */
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == btnAgregar)    agregarUsuario();
         if (e.getSource() == btnActualizar) actualizarUsuario();
